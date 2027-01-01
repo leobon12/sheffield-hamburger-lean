@@ -1,3 +1,4 @@
+/- Written by Shreya Dhar (repository sheffield-hamburger-lean, commit 0f10972); adapted to Lean 4.34.0-rc2. -/
 import SheffieldHamburger.Defs
 
 /-!
@@ -94,7 +95,7 @@ lemma hit_le (𝒵 : ℕ → Ω → ℕ) (ω : Ω) :
     calc ((t - 1 : ℕ) : ℝ≥0∞) = ∑ i ∈ Finset.range (t - 1), (1 : ℝ≥0∞) := by simp
       _ = ∑ i ∈ Finset.range (t - 1), (surv 𝒵 (i + 1)).indicator 1 ω :=
           Finset.sum_congr rfl fun i hi => by rw [Set.indicator_of_mem (hmem i hi)]; rfl
-      _ ≤ _ := sum_le_tsum _
+      _ ≤ _ := ENNReal.sum_le_tsum _
 
 /-- A finite set of positive numbers has a positive lower bound `≤ 1`. -/
 lemma exists_pos_le (s : Finset ℕ) (p : ℕ → ℝ≥0∞) (hp : ∀ k ∈ s, 0 < p k) :
@@ -307,7 +308,7 @@ theorem _root_.Sheffield.foster_lyapunov {Ω E : Type*} [MeasurableSpace Ω] [Me
     have hNsub : ∀ i, N ⊆ surv 𝒵 (i + 1) := fun i ω hω j hj1 _ hz => hω ⟨j, hj1, hz⟩
     by_contra hne
     have h' : ∑' _ : ℕ, P N ≤ ∑' i, P (surv 𝒵 (i + 1)) :=
-      tsum_le_tsum fun i => measure_mono (hNsub i)
+      ENNReal.tsum_le_tsum fun i => measure_mono (hNsub i)
     rw [ENNReal.tsum_const_eq_top_of_ne_zero hne] at h'
     exact hS (top_le_iff.1 h')
   · calc ∫⁻ ω, ((sInf {n : ℕ | 1 ≤ n ∧ 𝒵 n ω = 0} : ℕ) : ℝ≥0∞) ∂P

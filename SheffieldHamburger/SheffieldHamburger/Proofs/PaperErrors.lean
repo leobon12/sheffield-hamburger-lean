@@ -1,3 +1,4 @@
+/- Written by Shreya Dhar (repository sheffield-hamburger-lean, commit 0f10972); adapted to Lean 4.34.0-rc2. -/
 import SheffieldHamburger.DefsBlocksMaps
 
 /-!
@@ -287,7 +288,8 @@ lemma cpois_mean : ∫ x, x ∂cpois = 0 := by
   have hm : HasSum (fun n : ℕ => Real.exp (-1) / (n.factorial : ℝ) * n) 1 := by
     rw [← hasSum_nat_add_iff' 1]
     simp only [Finset.range_one, Finset.sum_singleton, Nat.cast_zero, mul_zero, sub_zero]
-    convert hw using 2 with n
+    apply HasSum.congr_fun hw
+    intro n
     rw [Nat.factorial_succ]
     push_cast
     have : (0 : ℝ) < n.factorial := by exact_mod_cast Nat.factorial_pos n

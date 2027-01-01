@@ -1,3 +1,4 @@
+/- Written by Shreya Dhar (repository sheffield-hamburger-lean, commit 0f10972); adapted to Lean 4.34.0-rc2. -/
 import SheffieldHamburger.Proofs.Fractions2
 import SheffieldHamburger.Proofs.Easy2
 
@@ -173,7 +174,7 @@ theorem fl_gen {Ω : Type*} [mΩ : MeasurableSpace Ω] {P : Measure Ω} [IsProba
     have hNsub : ∀ i, N ⊆ surv 𝒵 (i + 1) := fun i ω hω j hj1 _ hz => hω ⟨j, hj1, hz⟩
     by_contra hne
     have h' : ∑' _ : ℕ, P N ≤ ∑' i, P (surv 𝒵 (i + 1)) :=
-      tsum_le_tsum fun i => measure_mono (hNsub i)
+      ENNReal.tsum_le_tsum fun i => measure_mono (hNsub i)
     rw [ENNReal.tsum_const_eq_top_of_ne_zero hne] at h'
     exact hS (top_le_iff.1 h')
   · calc ∫⁻ ω, ((sInf {n : ℕ | 1 ≤ n ∧ 𝒵 n ω = 0} : ℕ) : ℝ≥0∞) ∂P
@@ -851,7 +852,7 @@ theorem stage1 (hyp : Hyp1 νL νR) :
             refine lintegral_mono fun x => ?_
             have : ((Vh (hist ω n)) + x.burgers.length).natAbs ≤ C0 + x.burgers.length := by
               omega
-            exact_mod_cast this
+            simpa only [Nat.cast_add] using (Nat.cast_le (α := ℝ≥0∞)).mpr this
         _ = C0 + mL := by
             rw [lintegral_add_left measurable_const, lintegral_const, measure_univ, mul_one]
         _ ≤ C0 + (mL + mR) := by gcongr; exact le_self_add
@@ -860,7 +861,7 @@ theorem stage1 (hyp : Hyp1 νL νR) :
             refine lintegral_mono fun y => ?_
             have : ((Vh (hist ω n)) - y.orders.length).natAbs ≤ C0 + y.orders.length := by
               omega
-            exact_mod_cast this
+            simpa only [Nat.cast_add] using (Nat.cast_le (α := ℝ≥0∞)).mpr this
         _ = C0 + mR := by
             rw [lintegral_add_left measurable_const, lintegral_const, measure_univ, mul_one]
         _ ≤ C0 + (mL + mR) := by gcongr; exact le_add_self
@@ -1790,7 +1791,7 @@ lemma Eg_fin (hyp : Hyp1 νL νR) :
   refine ENNReal.mul_lt_top hyp.finL ?_
   refine lt_of_le_of_lt (lintegral_mono fun ω => ?_) (stage1 νL νR hyp).2
   have := seg0_len_le ω
-  exact_mod_cast (show (seg0 ω).1.length ≤ tau1 ω by omega)
+  exact Nat.cast_le.mpr (show (seg0 ω).1.length ≤ tau1 ω by omega)
 
 /-- `2 E #b(W₁) = 2 E #(ord b)(W₂) + E #F(W₂)`. -/
 lemma moment_rel (hyp : Hyp2 νL νR) (b : Burger) :
@@ -2013,10 +2014,10 @@ theorem stage2 (hyp : Hyp2 νL νR) :
   have hφ0 := phi_pos νL νR hyp
   have hφfin : φ ≠ ∞ := by
     refine ne_top_of_le_ne_top hEg.ne (lintegral_mono fun ω => ?_)
-    rw [lenL_eq_lenR_seg0, ← Rw_len]; exact_mod_cast List.count_le_length
+    rw [lenL_eq_lenR_seg0, ← Rw_len]; exact Nat.cast_le.mpr List.count_le_length
   have hlfin : ∀ b : Burger, ∫⁻ ω, ((Rw (seg0 ω)).count (Demand.ord b) : ℝ≥0∞) ∂(rho νL νR) ≠ ∞ :=
     fun b => ne_top_of_le_ne_top hEg.ne (lintegral_mono fun ω => by
-      rw [lenL_eq_lenR_seg0, ← Rw_len]; exact_mod_cast List.count_le_length)
+      rw [lenL_eq_lenR_seg0, ← Rw_len]; exact Nat.cast_le.mpr List.count_le_length)
   -- the tail
   obtain ⟨C0, hC0⟩ := tail_small ((rho νL νR).map seg0) (fun g : Hist => lenL g.1)
     (by rw [lintegral_map (measurable_of_countable _) meas_seg0]; exact hEg)
@@ -2235,7 +2236,8 @@ theorem stage2 (hyp : Hyp2 νL νR) :
           refine lintegral_mono fun ω' => ?_
           have := Zf_happ_le (Hc n ω) (seg0 ω')
           rw [← lenL_eq_lenR_seg0] at this
-          exact_mod_cast (by omega : Zf (happ (Hc n ω) (seg0 ω')) ≤ C + lenL (seg0 ω').1 + 1)
+          simpa only [Nat.cast_add, Nat.cast_one] using (Nat.cast_le (α := ℝ≥0∞)).mpr
+            (by omega : Zf (happ (Hc n ω) (seg0 ω')) ≤ C + lenL (seg0 ω').1 + 1)
       _ = C + Eg + 1 := by
           rw [lintegral_add_right _ measurable_const, lintegral_add_left measurable_const,
             lintegral_const, lintegral_const, measure_univ, mul_one, mul_one]

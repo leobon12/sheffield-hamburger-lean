@@ -1,3 +1,4 @@
+/- Written by Shreya Dhar (repository sheffield-hamburger-lean, commit 0f10972); adapted to Lean 4.34.0-rc2. -/
 import SheffieldHamburger.Defs
 
 open MeasureTheory ProbabilityTheory Filter Topology Asymptotics
@@ -335,7 +336,7 @@ theorem _root_.Sheffield.wald {Ω E : Type*} [MeasurableSpace Ω] [MeasurableSpa
     have := hsum (fun _ => 1) ω N
     simpa using this
   have hmin_le : ∀ N, ∫ ω, ((min N (T ω) : ℕ) : ℝ) ∂P ≤ ∫ ω, (T ω : ℝ) ∂P := fun N =>
-    integral_mono (hmini N) hET fun ω => by exact_mod_cast min_le_right _ _
+    integral_mono (hmini N) hET fun ω => Nat.cast_le.mpr (min_le_right N (T ω))
   have hmin_lim : Tendsto (fun N => ∫ ω, ((min N (T ω) : ℕ) : ℝ) ∂P) atTop
       (𝓝 (∫ ω, (T ω : ℝ) ∂P)) := by
     refine tendsto_integral_of_dominated_convergence (fun ω => (T ω : ℝ))

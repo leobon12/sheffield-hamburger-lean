@@ -1,3 +1,4 @@
+/- Written by Shreya Dhar (repository sheffield-hamburger-lean, commit 0f10972); adapted to Lean 4.34.0-rc2. -/
 import SheffieldHamburger.Proofs.Brownian
 
 /-!
@@ -1113,7 +1114,8 @@ theorem prod_factor_bound {M₂ M₃ : ℝ}
   refine (norm_prod_sub_prod_le' S _ _ (fun i _ => norm_charFun_le_one _) (fun i _ => ?_)).trans ?_
   · rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
     refine Real.exp_le_one_iff.2 (neg_nonpos.2 ?_)
-    have := integral_nonneg (μ := mu p) fun X => sq_nonneg (ip (c i) (Gw p (window X 1 m)))
+    have := integral_nonneg (μ := mu p)
+      (f := fun X => ip (c i) (Gw p (window X 1 m)) ^ 2) fun X => sq_nonneg _
     positivity
   · calc _ ≤ ∑ i ∈ S, (4 * |ε| ^ 3 * (Θ ^ 3 * (M₃ * Real.sqrt m ^ 3)) +
           (ε ^ 2 * (Θ ^ 2 * (M₂ * Real.sqrt m ^ 2)) / 2) ^ 2) := by

@@ -1,3 +1,7 @@
+> **This is a fork, and this is its additional branch `lean-4.34.0-rc2`.** The formalization is the work of Shreya Dhar; the original is
+> [ShreyaDhar975/sheffield-hamburger-lean](https://github.com/ShreyaDhar975/sheffield-hamburger-lean). This branch has the few changes in proofs which Lean 4.34.0-rc2 needs, so that
+> [subcritical-fk-lean](https://github.com/leobon12/subcritical-fk-lean) can use the files. No definition and no statement is changed. Every change is listed in [`PORT.md`](PORT.md). The text below is the original README.
+
 # Lean formalization of Sheffield, "Quantum gravity and inventory accumulation" (arXiv 1108.2241v2)
 
 133 theorems stated in Lean 4 and proved, including the main theorem (Brownian scaling limit, T1) and the planar-map bijections (for combinatorial maps). There is no `sorry`, `admit`, `axiom` or `native_decide` anywhere in the Lean code; every theorem depends only on `propext`, `Classical.choice`, `Quot.sound`.

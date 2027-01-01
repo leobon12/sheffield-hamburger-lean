@@ -1,3 +1,4 @@
+/- Written by Shreya Dhar (repository sheffield-hamburger-lean, commit 0f10972); adapted to Lean 4.34.0-rc2. -/
 import SheffieldHamburger.Proofs.Remarks
 
 /-!
@@ -1567,10 +1568,10 @@ lemma rmk2_window_sym (p : unitInterval) (hp : (p : ℝ) = 1) (s : Finset ℕ) (
   have hae := rmk2_FO_ae p hp a L
   have c1 : (mu p) {X | rmkEv s β (segN X a L)} =
       (mu p) {X | rmkFO (segN X a L) ∧ rmkEv s β (segN X a L)} :=
-    measure_congr (hae.mono fun X hX => ⟨fun h => ⟨hX, h⟩, fun h => h.2⟩)
+    measure_congr (hae.mono fun X hX => propext ⟨fun h => ⟨hX, h⟩, fun h => h.2⟩)
   have c2 : (mu p) {X | rmkEv s β' (segN X a L)} =
       (mu p) {X | rmkFO (segN X a L) ∧ rmkEv s β' (segN X a L)} :=
-    measure_congr (hae.mono fun X hX => ⟨fun h => ⟨hX, h⟩, fun h => h.2⟩)
+    measure_congr (hae.mono fun X hX => propext ⟨fun h => ⟨hX, h⟩, fun h => h.2⟩)
   have hx : rmkXor (fun i => decide (β' i ≠ β i)) β = β' := by
     funext i
     unfold rmkXor

@@ -1,3 +1,4 @@
+/- Written by Shreya Dhar (repository sheffield-hamburger-lean, commit 0f10972); adapted to Lean 4.34.0-rc2. -/
 import SheffieldHamburger.DefsBlocksMaps
 import SheffieldHamburger.Defs
 import SheffieldHamburger.DefsRemarks

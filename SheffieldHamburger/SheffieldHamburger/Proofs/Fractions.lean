@@ -1,3 +1,4 @@
+/- Written by Shreya Dhar (repository sheffield-hamburger-lean, commit 0f10972); adapted to Lean 4.34.0-rc2. -/
 import SheffieldHamburger.Proofs.Blocks
 import SheffieldHamburger.Proofs.FosterLyapunov
 import SheffieldHamburger.Proofs.InfStacks
@@ -2550,7 +2551,7 @@ lemma excL_bound :
     _ ≤ _ := by
         have hm : ∀ b, ∫⁻ X, ((excursion X).burgers.length : ℝ≥0∞) ∂(mu p) ≤
             ∫⁻ X, ((phiL b (excursion X)).burgers.length : ℝ≥0∞) ∂(mu p) :=
-          fun b => lintegral_mono fun X => by exact_mod_cast hsuf b (excursion X)
+          fun b => lintegral_mono fun X => Nat.cast_le.mpr (hsuf b (excursion X))
         exact add_le_add (mul_le_mul' le_rfl (hm _)) (mul_le_mul' le_rfl (hm _))
 
 lemma excR_bound :
@@ -2578,7 +2579,7 @@ lemma excR_bound :
     _ ≤ _ := by
         have hm : ∀ v, ∫⁻ X, ((excursion X).orders.length : ℝ≥0∞) ∂(mu p) ≤
             ∫⁻ X, ((phiR v (excursion X)).orders.length : ℝ≥0∞) ∂(mu p) :=
-          fun v => lintegral_mono fun X => by exact_mod_cast hpre v (excursion X)
+          fun v => lintegral_mono fun X => Nat.cast_le.mpr (hpre v (excursion X))
         exact add_le_add (add_le_add (mul_le_mul' le_rfl (hm _)) (mul_le_mul' le_rfl (hm _)))
           (mul_le_mul' le_rfl (hm _))
 
@@ -3286,7 +3287,7 @@ lemma stack_half (hE : ∫⁻ X, ((excursion X).length : ℝ≥0∞) ∂(mu p) <
       ∫⁻ X, (g (zL predO 0 X) : ℝ≥0∞) ∂(mu p) < ∞ := by
     intro g hg
     refine lt_of_le_of_lt (lintegral_mono fun X => ?_) hz0
-    exact_mod_cast hg _
+    exact Nat.cast_le.mpr (hg _)
   have hBfin := hfin gB (fun r => by simp [hgB, Reduced.length])
   have hHfin := hfin gH (fun r => count_le_length_b r _)
   have hSH := slln_count p (meas_zL predO) hind hid gH hHfin
@@ -3375,7 +3376,7 @@ lemma zB0_fin (hE : ∫⁻ X, ((excursion X).length : ℝ≥0∞) ∂(mu p) < �
     filter_upwards [hB_of p hE] with X hX
     rw [window_B hX]; unfold zR; rw [blk_zero]; rfl
   refine lt_of_le_of_lt (lintegral_mono fun X => ?_) hz0
-  exact_mod_cast hg _
+  exact Nat.cast_le.mpr (hg _)
 
 lemma zB0_len_pos : 0 < ∫⁻ X, ((zR predB 0 X).orders.length : ℝ≥0∞) ∂(mu p) := by
   obtain ⟨o, ho⟩ := zB_pos p
@@ -3495,7 +3496,7 @@ lemma slln_top {Z : ℕ → Seq → Reduced} (hZ : ∀ k, Measurable (Z k))
     intro M
     refine slln_count p hZ hind hid (fun r => min (g r) M) ?_
     calc ∫⁻ X, ((min (g (Z 0 X)) M : ℕ) : ℝ≥0∞) ∂(mu p) ≤ ∫⁻ _X, (M : ℝ≥0∞) ∂(mu p) :=
-          lintegral_mono fun X => by exact_mod_cast min_le_right _ _
+          lintegral_mono fun X => Nat.cast_le.mpr (min_le_right _ _)
       _ < ∞ := by simp
   have hsup : ⨆ M : ℕ, ∫⁻ X, ((min (g (Z 0 X)) M : ℕ) : ℝ≥0∞) ∂(mu p) = ∞ := by
     rw [← lintegral_iSup (f := fun M X => ((min (g (Z 0 X)) M : ℕ) : ℝ≥0∞))
@@ -3516,7 +3517,7 @@ lemma slln_top {Z : ℕ → Seq → Reduced} (hZ : ∀ k, Measurable (Z k))
   have hfinM : ∫⁻ X, ((min (g (Z 0 X)) M : ℕ) : ℝ≥0∞) ∂(mu p) ≠ ∞ := by
     refine ne_top_of_le_ne_top (b := (M : ℝ≥0∞)) (by simp) ?_
     calc ∫⁻ X, ((min (g (Z 0 X)) M : ℕ) : ℝ≥0∞) ∂(mu p) ≤ ∫⁻ _X, (M : ℝ≥0∞) ∂(mu p) :=
-          lintegral_mono fun X => by exact_mod_cast min_le_right _ _
+          lintegral_mono fun X => Nat.cast_le.mpr (min_le_right _ _)
       _ = M := by simp
   have hc : b < (∫⁻ X, ((min (g (Z 0 X)) M : ℕ) : ℝ≥0∞) ∂(mu p)).toReal := by
     by_cases hb : 0 ≤ b + 1

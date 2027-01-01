@@ -1,3 +1,4 @@
+/- Written by Shreya Dhar (repository sheffield-hamburger-lean, commit 0f10972); adapted to Lean 4.34.0-rc2. -/
 import SheffieldHamburger.Proofs.Words
 import SheffieldHamburger.Proofs.InfStacks
 import SheffieldHamburger.Proofs.Tails
@@ -225,7 +226,7 @@ lemma parity_reduce (w : List Sym) :
   obtain ⟨b, hb⟩ := h2
   have : Even ((w.length + (reduce w).orders.length + (reduce w).burgers.length : ℕ) : ℤ) :=
     ⟨a + b - cntW w, by push_cast; linarith⟩
-  exact (Int.even_natCast _).1 this
+  exact (Int.even_coe_nat _).1 this
 
 /-! ### Weights -/
 

@@ -1,3 +1,4 @@
+/- Written by Shreya Dhar (repository sheffield-hamburger-lean, commit 0f10972); adapted to Lean 4.34.0-rc2. -/
 import Mathlib
 
 /-!
@@ -506,7 +507,7 @@ instance (p : unitInterval) : IsProbabilityMeasure (symLaw p) := by
   constructor
   have h0 : (0 : ℝ) ≤ p := p.2.1
   have h1 : (p : ℝ) ≤ 1 := p.2.2
-  simp only [symLaw, FunLike.coe_add, FunLike.coe_smul, Pi.add_apply, Pi.smul_apply,
+  simp only [symLaw, Measure.add_apply, Measure.smul_apply,
     measure_univ, smul_eq_mul, mul_one]
   rw [← ENNReal.ofReal_add (by norm_num) (by norm_num),
     ← ENNReal.ofReal_add (by positivity) (by linarith),
